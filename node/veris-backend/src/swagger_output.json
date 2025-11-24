@@ -1,0 +1,974 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Veris",
+    "description": "Documentación de la API para prueba técnica Veris",
+    "version": "1.0.0"
+  },
+  "host": "localhost:3000",
+  "basePath": "/",
+  "schemes": [
+    "http"
+  ],
+  "paths": {
+    "/autenticacion/login": {
+      "post": {
+        "tags": [
+          "Login"
+        ],
+        "summary": "Autenticar usuario",
+        "description": "",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "user": {
+                  "example": "any"
+                },
+                "password": {
+                  "example": "any"
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/paciente": {
+      "get": {
+        "tags": [
+          "Paciente"
+        ],
+        "summary": "Obtener pacientes paginados",
+        "description": "",
+        "parameters": [
+          {
+            "name": "token",
+            "in": "header",
+            "description": "Token de sesion",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "description": "Número de página",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "perPage",
+            "in": "query",
+            "description": "Registros por página",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "tipoFiltro",
+            "in": "query",
+            "description": "Campo a filtrar",
+            "enum": [
+              "numero_identificacion",
+              "nombre_completo",
+              "email",
+              "estado"
+            ],
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "valorFiltro",
+            "in": "query",
+            "description": "Valor a buscar",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Respuesta exitosa",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "success": {
+                  "type": "boolean",
+                  "example": true
+                },
+                "code": {
+                  "type": "number",
+                  "example": 200
+                },
+                "message": {
+                  "type": "string",
+                  "example": "Pacientes obtenidos correctamente"
+                },
+                "data": {
+                  "type": "object",
+                  "properties": {
+                    "page": {
+                      "type": "number",
+                      "example": 1
+                    },
+                    "perPage": {
+                      "type": "number",
+                      "example": 10
+                    },
+                    "total": {
+                      "type": "number",
+                      "example": 100
+                    },
+                    "pages": {
+                      "type": "number",
+                      "example": 10
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "idPaciente": {
+                            "type": "number",
+                            "example": 14
+                          },
+                          "codigoTipoIdentificacion": {
+                            "type": "string",
+                            "example": "CED"
+                          },
+                          "numeroIdentificacion": {
+                            "type": "string",
+                            "example": "12"
+                          },
+                          "primerNombre": {
+                            "type": "string",
+                            "example": "Daniel"
+                          },
+                          "segundoNombre": {},
+                          "primerApellido": {
+                            "type": "string",
+                            "example": "Males"
+                          },
+                          "segundoApellido": {},
+                          "nombreCompleto": {
+                            "type": "string",
+                            "example": "Daniel Males"
+                          },
+                          "email": {
+                            "type": "string",
+                            "example": "danielmaleswilliams@hotmail.com"
+                          },
+                          "estado": {
+                            "type": "string",
+                            "example": "A"
+                          },
+                          "fechaIngreso": {
+                            "type": "string",
+                            "example": "2025-11-23"
+                          },
+                          "usuarioIngreso": {
+                            "type": "string",
+                            "example": "VERIS"
+                          },
+                          "fechaModificacion": {
+                            "type": "string",
+                            "example": "2025-11-23"
+                          },
+                          "usuarioModificacion": {
+                            "type": "string",
+                            "example": "VERIS"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "xml": {
+                "name": "main"
+              }
+            }
+          },
+          "400": {
+            "description": "Error de validación",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "number",
+                  "example": 400
+                },
+                "success": {
+                  "type": "boolean",
+                  "example": false
+                },
+                "message": {
+                  "type": "string",
+                  "example": "El campo nombre es requerido"
+                },
+                "errorData": {
+                  "type": "array",
+                  "example": [],
+                  "items": {}
+                }
+              },
+              "xml": {
+                "name": "main"
+              }
+            }
+          },
+          "401": {
+            "description": "Token inválido o expirado",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "number",
+                  "example": 401
+                },
+                "success": {
+                  "type": "boolean",
+                  "example": false
+                },
+                "message": {
+                  "type": "string",
+                  "example": "Las credenciales de autenticación no son válidas"
+                },
+                "errorData": {
+                  "type": "array",
+                  "example": [],
+                  "items": {}
+                }
+              },
+              "xml": {
+                "name": "main"
+              }
+            }
+          },
+          "500": {
+            "description": "Error inesperado",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "number",
+                  "example": 500
+                },
+                "success": {
+                  "type": "boolean",
+                  "example": false
+                },
+                "message": {
+                  "type": "string",
+                  "example": "Ha ocurrido un error inesperado"
+                },
+                "errorData": {
+                  "type": "array",
+                  "example": [
+                    "PL/SQL NOT CONFIGURED"
+                  ],
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "xml": {
+                "name": "main"
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Paciente"
+        ],
+        "summary": "Crear paciente",
+        "description": "",
+        "parameters": [
+          {
+            "name": "token",
+            "in": "header",
+            "description": "Token de sesion",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "cod_type_identification": {
+                  "example": "any"
+                },
+                "identification": {
+                  "example": "any"
+                },
+                "first_name": {
+                  "example": "any"
+                },
+                "second_name": {
+                  "example": "any"
+                },
+                "first_surname": {
+                  "example": "any"
+                },
+                "second_surname": {
+                  "example": "any"
+                },
+                "email": {
+                  "example": "any"
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Respuesta exitosa",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "number",
+                  "example": 200
+                },
+                "success": {
+                  "type": "boolean",
+                  "example": true
+                },
+                "message": {
+                  "type": "string",
+                  "example": "Pacientes creado correctamente"
+                },
+                "data": {
+                  "type": "object",
+                  "properties": {
+                    "codigoTipoIdentificacion": {
+                      "type": "string",
+                      "example": "CED"
+                    },
+                    "numeroIdentificacion": {
+                      "type": "string",
+                      "example": "12"
+                    },
+                    "primerNombre": {
+                      "type": "string",
+                      "example": "Daniel"
+                    },
+                    "segundoNombre": {},
+                    "primerApellido": {
+                      "type": "string",
+                      "example": "Males"
+                    },
+                    "segundoApellido": {},
+                    "nombreCompleto": {
+                      "type": "string",
+                      "example": "Daniel Males"
+                    },
+                    "email": {
+                      "type": "string",
+                      "example": "danielmaleswilliams@hotmail.com"
+                    },
+                    "estado": {
+                      "type": "string",
+                      "example": "A"
+                    },
+                    "usuarioIngreso": {
+                      "type": "string",
+                      "example": "VERIS"
+                    },
+                    "usuarioModificacion": {
+                      "type": "string",
+                      "example": "VERIS"
+                    }
+                  }
+                }
+              },
+              "xml": {
+                "name": "main"
+              }
+            }
+          },
+          "400": {
+            "description": "Error de validación",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "number",
+                  "example": 400
+                },
+                "success": {
+                  "type": "boolean",
+                  "example": false
+                },
+                "message": {
+                  "type": "string",
+                  "example": "El campo nombre es requerido"
+                },
+                "errorData": {
+                  "type": "array",
+                  "example": [],
+                  "items": {}
+                }
+              },
+              "xml": {
+                "name": "main"
+              }
+            }
+          },
+          "401": {
+            "description": "Token inválido o expirado",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "number",
+                  "example": 401
+                },
+                "success": {
+                  "type": "boolean",
+                  "example": false
+                },
+                "message": {
+                  "type": "string",
+                  "example": "Las credenciales de autenticación no son válidas"
+                },
+                "errorData": {
+                  "type": "array",
+                  "example": [],
+                  "items": {}
+                }
+              },
+              "xml": {
+                "name": "main"
+              }
+            }
+          },
+          "500": {
+            "description": "Error inesperado",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "number",
+                  "example": 500
+                },
+                "success": {
+                  "type": "boolean",
+                  "example": false
+                },
+                "message": {
+                  "type": "string",
+                  "example": "Ha ocurrido un error inesperado"
+                },
+                "errorData": {
+                  "type": "array",
+                  "example": [
+                    "PL/SQL NOT CONFIGURED"
+                  ],
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "xml": {
+                "name": "main"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/paciente/{id}": {
+      "get": {
+        "tags": [
+          "Paciente"
+        ],
+        "summary": "Obtener un paciente por su id",
+        "description": "",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "token",
+            "in": "header",
+            "description": "Token de sesion",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Respuesta exitosa",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "number",
+                  "example": 200
+                },
+                "success": {
+                  "type": "boolean",
+                  "example": true
+                },
+                "message": {
+                  "type": "string",
+                  "example": "Pacientes obtenidos correctamente"
+                },
+                "data": {
+                  "type": "object",
+                  "properties": {
+                    "idPaciente": {
+                      "type": "number",
+                      "example": 14
+                    },
+                    "codigoTipoIdentificacion": {
+                      "type": "string",
+                      "example": "CED"
+                    },
+                    "numeroIdentificacion": {
+                      "type": "string",
+                      "example": "12"
+                    },
+                    "primerNombre": {
+                      "type": "string",
+                      "example": "Daniel"
+                    },
+                    "segundoNombre": {},
+                    "primerApellido": {
+                      "type": "string",
+                      "example": "Males"
+                    },
+                    "segundoApellido": {},
+                    "nombreCompleto": {
+                      "type": "string",
+                      "example": "Daniel Males"
+                    },
+                    "email": {
+                      "type": "string",
+                      "example": "danielmaleswilliams@hotmail.com"
+                    },
+                    "estado": {
+                      "type": "string",
+                      "example": "A"
+                    },
+                    "fechaIngreso": {
+                      "type": "string",
+                      "example": "2025-11-23"
+                    },
+                    "usuarioIngreso": {
+                      "type": "string",
+                      "example": "VERIS"
+                    },
+                    "fechaModificacion": {
+                      "type": "string",
+                      "example": "2025-11-23"
+                    },
+                    "usuarioModificacion": {
+                      "type": "string",
+                      "example": "VERIS"
+                    }
+                  }
+                }
+              },
+              "xml": {
+                "name": "main"
+              }
+            }
+          },
+          "400": {
+            "description": "Error de validación",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "number",
+                  "example": 400
+                },
+                "success": {
+                  "type": "boolean",
+                  "example": false
+                },
+                "message": {
+                  "type": "string",
+                  "example": "El campo nombre es requerido"
+                },
+                "errorData": {
+                  "type": "array",
+                  "example": [],
+                  "items": {}
+                }
+              },
+              "xml": {
+                "name": "main"
+              }
+            }
+          },
+          "401": {
+            "description": "Token inválido o expirado",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "number",
+                  "example": 401
+                },
+                "success": {
+                  "type": "boolean",
+                  "example": false
+                },
+                "message": {
+                  "type": "string",
+                  "example": "Las credenciales de autenticación no son válidas"
+                },
+                "errorData": {
+                  "type": "array",
+                  "example": [],
+                  "items": {}
+                }
+              },
+              "xml": {
+                "name": "main"
+              }
+            }
+          },
+          "500": {
+            "description": "Error inesperado",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "number",
+                  "example": 500
+                },
+                "success": {
+                  "type": "boolean",
+                  "example": false
+                },
+                "message": {
+                  "type": "string",
+                  "example": "Ha ocurrido un error inesperado"
+                },
+                "errorData": {
+                  "type": "array",
+                  "example": [
+                    "PL/SQL NOT CONFIGURED"
+                  ],
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "xml": {
+                "name": "main"
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Paciente"
+        ],
+        "summary": "Actualiza un paciente",
+        "description": "",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "token",
+            "in": "header",
+            "description": "Token de sesion",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "first_name": {
+                  "example": "any"
+                },
+                "second_name": {
+                  "example": "any"
+                },
+                "first_surname": {
+                  "example": "any"
+                },
+                "second_surname": {
+                  "example": "any"
+                },
+                "email": {
+                  "example": "any"
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Respuesta exitosa",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "number",
+                  "example": 200
+                },
+                "success": {
+                  "type": "boolean",
+                  "example": true
+                },
+                "message": {
+                  "type": "string",
+                  "example": "Paciente actualizado correctamente"
+                }
+              },
+              "xml": {
+                "name": "main"
+              }
+            }
+          },
+          "400": {
+            "description": "Error de validación",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "number",
+                  "example": 400
+                },
+                "success": {
+                  "type": "boolean",
+                  "example": false
+                },
+                "message": {
+                  "type": "string",
+                  "example": "El campo nombre es requerido"
+                },
+                "errorData": {
+                  "type": "array",
+                  "example": [],
+                  "items": {}
+                }
+              },
+              "xml": {
+                "name": "main"
+              }
+            }
+          },
+          "401": {
+            "description": "Token inválido o expirado",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "number",
+                  "example": 401
+                },
+                "success": {
+                  "type": "boolean",
+                  "example": false
+                },
+                "message": {
+                  "type": "string",
+                  "example": "Las credenciales de autenticación no son válidas"
+                },
+                "errorData": {
+                  "type": "array",
+                  "example": [],
+                  "items": {}
+                }
+              },
+              "xml": {
+                "name": "main"
+              }
+            }
+          },
+          "500": {
+            "description": "Error inesperado",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "number",
+                  "example": 500
+                },
+                "success": {
+                  "type": "boolean",
+                  "example": false
+                },
+                "message": {
+                  "type": "string",
+                  "example": "Ha ocurrido un error inesperado"
+                },
+                "errorData": {
+                  "type": "array",
+                  "example": [
+                    "PL/SQL NOT CONFIGURED"
+                  ],
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "xml": {
+                "name": "main"
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Paciente"
+        ],
+        "summary": "Inactiva un paciente",
+        "description": "",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "token",
+            "in": "header",
+            "description": "Token de sesion",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Respuesta exitosa",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "success": {
+                  "type": "boolean",
+                  "example": true
+                },
+                "message": {
+                  "type": "string",
+                  "example": "Pacientes obtenidos correctamente"
+                }
+              },
+              "xml": {
+                "name": "main"
+              }
+            }
+          },
+          "400": {
+            "description": "Error de validación",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "number",
+                  "example": 400
+                },
+                "success": {
+                  "type": "boolean",
+                  "example": false
+                },
+                "message": {
+                  "type": "string",
+                  "example": "El campo nombre es requerido"
+                },
+                "errorData": {
+                  "type": "array",
+                  "example": [],
+                  "items": {}
+                }
+              },
+              "xml": {
+                "name": "main"
+              }
+            }
+          },
+          "401": {
+            "description": "Token inválido o expirado",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "number",
+                  "example": 401
+                },
+                "success": {
+                  "type": "boolean",
+                  "example": false
+                },
+                "message": {
+                  "type": "string",
+                  "example": "Las credenciales de autenticación no son válidas"
+                },
+                "errorData": {
+                  "type": "array",
+                  "example": [],
+                  "items": {}
+                }
+              },
+              "xml": {
+                "name": "main"
+              }
+            }
+          },
+          "500": {
+            "description": "Error inesperado",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "number",
+                  "example": 500
+                },
+                "success": {
+                  "type": "boolean",
+                  "example": false
+                },
+                "message": {
+                  "type": "string",
+                  "example": "Ha ocurrido un error inesperado"
+                },
+                "errorData": {
+                  "type": "array",
+                  "example": [
+                    "PL/SQL NOT CONFIGURED"
+                  ],
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "xml": {
+                "name": "main"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

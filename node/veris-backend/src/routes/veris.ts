@@ -1,6 +1,7 @@
 import express from 'express';
 import pacienteController from '../controllers/paciente';
 import loginController from '../controllers/login';
+import banckTransfersController from '../controllers/bank-transfer'
 
 const route = express.Router();
 
@@ -293,6 +294,63 @@ route.delete('/paciente/:id',
     }
   */
   pacienteController.deletePatient
+);
+
+route.get('/transferencias-bancarias',
+  /*
+    #swagger.tags = ['Transferencias bancarias']
+    #swagger.summary = 'Devuelve un json de las transferencias bancarias'
+    #swagger.parameters['token'] = { in: 'header', description: 'Token de sesion', required: true }
+    #swagger.responses[200] = {
+      description: 'Respuesta exitosa',
+      schema: {
+        success: true,
+        message: "Trasnferencias bancarias obtenidos correctamente",
+        data: [
+          {
+            "user": "dmales",
+            "branch": "Sucursal ficticia virtual",
+            "price": 123.45,
+            "created_at": "25/11/2025 11:00",
+            "issuing_bank": "Banco Guayaquil",
+            "observation": "Sin observacion",
+            "account": "1234556789",
+            "cod_transfer": "TRX99999999",
+            "voucher": "0122-1222125-44444",
+            "service": "Laboratorio"
+          }
+        ]
+    }
+    }
+    #swagger.responses[400] = {
+      description: 'Error de validación',
+      schema: {
+        code: 400,
+        success: false,
+        message: "El campo nombre es requerido",
+        errorData: []
+      }
+    }
+    #swagger.responses[401] = {
+      description: 'Token inválido o expirado',
+      schema: {
+        code: 401,
+        success: false,
+        message: "Las credenciales de autenticación no son válidas",
+        errorData: []
+      }
+    }
+    #swagger.responses[500] = {
+      description: 'Error inesperado',
+      schema: {
+        code: 500,
+        success: false,
+        message: "Ha ocurrido un error inesperado",
+        errorData: ["PL/SQL NOT CONFIGURED"]
+      }
+    }
+  */
+  banckTransfersController.getAllBanckTranfers
 );
 
 export default route;
